@@ -1,8 +1,13 @@
 # Offline recovery of your own files from a Space Monkey V1 drive
 
-This guide explains how to read your files from a Space Monkey V1 data drive using an ordinary computer. It
-needs no Space Monkey device, no Space Monkey servers, and no Space Monkey software. It also explains how we
-recovered files that the device itself no longer listed.
+This guide explains how to read your files from a Space Monkey V1 data drive using an ordinary computer. The
+Space Monkey device, the Space Monkey servers, and a running copy of the Space Monkey software are not
+needed. It also explains how we recovered files that the device itself no longer listed.
+
+To be exact about the software: we did use it, as a source of information. The storage format described here
+was learned by decompiling the Python code that is installed on the drive's first partition. The tools in
+this repository are new programs written from that knowledge. They contain no Space Monkey code, and you do
+not have to decompile anything to use them.
 
 **Contents**
 
@@ -48,8 +53,9 @@ Fable 5.2 by Anthropic, used through Claude Code):
   the scans.
 
 Several of the key sources in Part B were found only because one side proposed a place and the other tested
-it. Nothing here comes from Space Monkey or Vivint documentation. The format description is derived from the
-software stored on the drive itself.
+it. Nothing here comes from Space Monkey or Vivint documentation. The format description is derived from
+decompiling the device's Python code, found on the drive itself (details in
+[section 10](#10-reference-exact-on-disk-format)).
 
 Limits:
 
