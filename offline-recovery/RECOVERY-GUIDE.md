@@ -213,17 +213,8 @@ there years later.
 
 ## 6. Part A: recover everything the device still listed
 
-```mermaid
-flowchart TD
-    a["Unlocked drive, connected read-only"] --> b["Step 1: copy partition 4,<br/>image partitions 1 to 3"]
-    b --> c["Step 2: dump the LevelDB<br/>with ldbdump"]
-    c --> d["Step 3: smfs.py stat<br/>checks that the top-level folder decrypts"]
-    d --> e["Step 4: smfs.py ls<br/>lists every folder and file"]
-    e --> f["Step 5: smfs.py extract<br/>writes the files out"]
-    f --> g{"Is anything missing<br/>from the listing?"}
-    g -- "No" --> h["Done"]
-    g -- "Yes" --> i["Continue with Part B"]
-```
+Five steps, each described below: copy, dump the small-object database, check that decryption works, list,
+extract.
 
 **Step 1: copy.** Make a file-level copy of partition 4 as root (`rsync -aH`), and images of partitions 1 to
 3 (`dd`). All later steps work on the copies. In the commands below, `SM` is the directory holding the copy
@@ -276,24 +267,28 @@ When a folder is removed on the device, the device rewrites the parent folder's 
 Nothing else changes:
 
 ```mermaid
-flowchart TD
+flowchart LR
     subgraph before["Before"]
+        direction TB
         p1["Folder record: Pictures<br/>entries: Trip, Party"]
         t1["Folder record: Trip"]
         y1["Folder record: Party"]
         f1["File records and data blocks"]
         p1 -- "holds key" --> t1
         p1 -- "holds key" --> y1
-        t1 --> f1
+        t1 -- "holds keys" --> f1
     end
     subgraph after["After 'Trip' is removed"]
+        direction TB
         p2["Folder record: Pictures<br/>entries: Party"]
         t2["Folder record: Trip<br/>still on disk, encrypted"]
         y2["Folder record: Party"]
         f2["File records and data blocks<br/>still on disk, encrypted"]
+        p2 -. "entry and key are gone" .-x t2
         p2 -- "holds key" --> y2
-        t2 --> f2
+        t2 -- "holds keys" --> f2
     end
+    before ~~~ after
 ```
 
 After the removal:
