@@ -4,8 +4,17 @@ This guide describes how the owner's files on a Space Monkey V1 data drive can b
 without Space Monkey's servers, and without running any Space Monkey software. It also describes how files
 were recovered that the device's own file tree no longer listed.
 
-It complements the main [README](../README.md) of this repository, which covers getting root on the device
-and removing the ATA password from the drive. Start there if your drive is still locked.
+## Prerequisite: unlock the drive first
+
+The data drive of a Space Monkey V1 is locked with an ATA password that is stored in the chassis. A locked
+drive returns read errors on every sector when connected to another computer, so nothing in this guide works
+until the lock is removed.
+
+Before starting the steps in this guide, we followed the main [README](../README.md) of this repository:
+booted the chassis from a spare disk with a Debian root file system, read `hdd_password` from the U-Boot
+environment, and removed the password from the drive with `hdparm --security-disable`. Only after that was
+the drive connected to an ordinary Linux computer (read-only) for everything described below. This guide
+starts at that point and does not repeat those steps.
 
 ## How this was produced
 
