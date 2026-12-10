@@ -190,3 +190,7 @@ The Space Monkey V2 (sm2-2w10) boots from flash instead of the hard drive, so th
     hdd_password=QhzO_C8bkUPuBECBoQNh7YoTO7OTErIN  
     sm_preprovision_timestamp=Sat Sep 21 21:59:22 UTC 2013  
     sm_bootstrap=false  
+
+## Offline recovery of the data (added in this fork)
+
+See [offline-recovery/RECOVERY-GUIDE.md](offline-recovery/RECOVERY-GUIDE.md): the on-disk format, a standalone reader that extracts the owner's files without the device or its servers, and ways to recover files the device no longer listed.
